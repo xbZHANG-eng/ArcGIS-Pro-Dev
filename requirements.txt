@@ -1,0 +1,19 @@
+# ArcGIS Pro開発環境の依存パッケージ
+# arcgis-proには既にarcpyが含まれているため、追加パッケージのみ記載
+
+# デバッグ・開発ツール
+debugpy>=1.6.0
+ptvsd>=4.3.2
+
+# コード品質管理
+pylint>=2.15.0
+black>=22.0.0
+flake8>=4.0.0
+
+# テスト
+pytest>=7.0.0
+pytest-cov>=3.0.0
+
+# ユーティリティ
+numpy>=1.22.0
+pandas>=1.4.0

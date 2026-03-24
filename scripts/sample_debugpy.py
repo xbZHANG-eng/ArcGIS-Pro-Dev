@@ -53,18 +53,34 @@ def get_layer_names(aprx):
             
             for layer in layers:
                 layer_count += 1
+
+                # 基本判定
                 layer_type = "不明"
-                
-                # レイヤータイプの判定
                 if layer.isFeatureLayer:
                     layer_type = "フィーチャレイヤー"
                 elif layer.isRasterLayer:
                     layer_type = "ラスターレイヤー"
                 elif layer.isGroupLayer:
                     layer_type = "グループレイヤー"
-                
+                elif getattr(layer, 'isCADLayer', False):
+                    layer_type = "CADレイヤー"
+                elif getattr(layer, 'isTINLayer', False):
+                    layer_type = "TINレイヤー"
+                elif getattr(layer, 'isTerrainLayer', False):
+                    layer_type = "地形レイヤー"
+                elif getattr(layer, 'isUtilityNetworkLayer', False):
+                    layer_type = "ユーティリティネットワークレイヤー"
+                elif getattr(layer, 'isSubtypeGroupLayer', False):
+                    layer_type = "サブタイプグループレイヤー"
+                elif getattr(layer, 'isServiceLayer', False):
+                    layer_type = "サービスレイヤー"
+
+                # 未判定の場合はクラス名も表示
+                if layer_type == "不明":
+                    layer_type = f"不明 (クラス: {type(layer).__name__})"
+
                 print(f"   {layer_count:2d}. {layer.name} ({layer_type})")
-                
+
                 # グループレイヤーの場合はサブレイヤーも表示
                 if layer.isGroupLayer:
                     sub_layers = layer.listLayers()
@@ -74,6 +90,14 @@ def get_layer_names(aprx):
                             sub_type = "フィーチャ"
                         elif sub_layer.isRasterLayer:
                             sub_type = "ラスター"
+                        elif getattr(sub_layer, 'isCADLayer', False):
+                            sub_type = "CAD"
+                        elif getattr(sub_layer, 'isTINLayer', False):
+                            sub_type = "TIN"
+
+                        if sub_type == "不明":
+                            sub_type = f"不明 (クラス: {type(sub_layer).__name__})"
+
                         print(f"       └─ {sub_layer.name} ({sub_type})")
         
         print(f"\n✓ 合計レイヤー数: {layer_count}")
